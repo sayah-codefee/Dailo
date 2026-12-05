@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Dailo - Complete Challenge</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <!-- Upload Picture -->
+    <label for="challengePhoto" class="form-label fw-bold">
+        Upload Your Picture
+    </label>
+
+    <input type="file"
+           class="form-control mb-3"
+           id="challengePhoto"
+           accept="image/*">
+
+    <!-- Answer -->
+    <label for="answer" class="form-label fw-bold">
+        Your Answer
+    </label>
+
+    <textarea
+        id="answer"
+        class="form-control mb-3"
+        rows="5"
+        placeholder="Write your answer here...">
+    </textarea>
+
+    <!-- Submit -->
+    <button type="button"
+            class="btn btn-primary w-100"
+            onclick="submitChallenge()">
+        Submit Challenge
+    </button>
+
+</div>
+
+<script>
+function submitChallenge() {
+
+    let photo = document.getElementById("challengePhoto").files[0];
+    let answer = document.getElementById("answer").value.trim();
+
+    if (!photo) {
+        alert("Please upload a picture.");
+    } else if (answer === "") {
+        alert("Please complete the challenge first.");
+    } else {
+        window.location.href = "check.html";
+    }
+}
+</script>
+
+</body>
+</html>
